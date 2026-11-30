@@ -1,0 +1,6 @@
+# Never publish private outreach scripts or local dev servers publicly
+outreach_kit_*.md
+*outreach*.md
+serve.js
+.DS_Store
+Thumbs.db

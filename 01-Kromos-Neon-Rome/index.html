@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kromos Neon S.r.l. — Configuratore Insegne Luminose &amp; Preventivo Istantaneo | Roma dal 1960</title>
+  <meta name="description" content="Configuratore interattivo insegne luminose su misura, caricamento file vettoriali e preventivo PDF istantaneo per Kromos Neon S.r.l. Roma dal 1960." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:wght@700&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <div class="brand-mark" id="brandMark">KN</div>
+        <div>
+          <div class="brand-name-row">
+            <span class="brand-name" id="brandName">KROMOS NEON</span>
+            <span class="brand-since" id="brandSince">DAL 1960</span>
+          </div>
+          <div class="brand-sub" id="brandSub">Roma · Insegne Luminose Artigianali · ★ 5.0 Google (73 recensioni)</div>
+        </div>
+      </div>
+
+      <nav class="tab-switcher" role="tablist" aria-label="Demo Views">
+        <button class="tab-btn active" data-tab="configurator" role="tab" aria-selected="true">
+          <span class="tab-dot"></span>
+          <span data-i18n="tab_config">Configuratore &amp; Preventivo</span>
+        </button>
+        <button class="tab-btn" data-tab="salesdesk" role="tab" aria-selected="false">
+          <span data-i18n="tab_desk">Laboratorio Sales Desk</span>
+          <span class="badge-count" id="deskBadge">4</span>
+        </button>
+        <button class="tab-btn" data-tab="automation" role="tab" aria-selected="false">
+          <span data-i18n="tab_auto">Automazione n8n</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="it">IT</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="https://azloop.live" target="_blank" rel="noopener" class="azloop-pill" title="Prototipo realizzato da Azloop Studio">
+          <span class="pulse-dot"></span>
+          <span>Azloop Demo</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container no-print">
+
+    <!-- ==================== VIEW 1: INTERACTIVE CONFIGURATOR ==================== -->
+    <section id="view-configurator" class="view-section active">
+      <!-- Compact Hero Banner -->
+      <div class="hero-strip">
+        <div>
+          <div class="eyebrow" id="heroEyebrow">PROTOTIPO PREVENTIVATORE 24/7 · ROMA &amp; LAZIO</div>
+          <h1 data-i18n="hero_title">Progetta la tua insegna luminosa e ottieni una stima immediata</h1>
+          <p class="hero-desc" data-i18n="hero_desc">
+            Scegli tipologia, dimensioni reali, illuminazione LED/Neon, carica il tuo logo vettoriale o la foto della facciata e scarica il preventivo PDF ufficiale in 60 secondi.
+          </p>
+        </div>
+        <div class="hero-trust-pills">
+          <div class="trust-pill">
+            <strong id="trustYears">65+ Anni</strong>
+            <span data-i18n="trust_craft">Laboratorio a Roma</span>
+          </div>
+          <div class="trust-pill">
+            <strong>IP65 / CE</strong>
+            <span data-i18n="trust_cert">Installazione Certificata</span>
+          </div>
+          <div class="trust-pill">
+            <strong>Pratiche Roma</strong>
+            <span data-i18n="trust_permits">Autorizzazioni Incluse</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-Column Workspace: Left = Visual Preview + Steps, Right = Sticky Live Quote -->
+      <div class="workspace-grid">
+        <div class="left-column">
+
+          <!-- LIVE INTERACTIVE SIGN PREVIEW STAGE -->
+          <div class="card stage-card">
+            <div class="stage-header">
+              <div>
+                <span class="step-pill">LIVE PREVIEW</span>
+                <h2 data-i18n="preview_title">Anteprima Luminosa in Tempo Reale</h2>
+              </div>
+              <div class="stage-controls">
+                <button class="chip-btn active" id="btnNightMode" data-mode="night">🌙 <span data-i18n="mode_night">Notte</span></button>
+                <button class="chip-btn" id="btnDayMode" data-mode="day">☀️ <span data-i18n="mode_day">Giorno</span></button>
+              </div>
+            </div>
+
+            <!-- Facade Stage -->
+            <div class="facade-stage night-mode" id="facadeStage">
+              <div class="facade-grid-overlay"></div>
+              <div class="dim-badge dim-width" id="dimWidthBadge">L: 260 cm</div>
+              <div class="dim-badge dim-height" id="dimHeightBadge">H: 60 cm</div>
+
+              <div class="sign-mount" id="signMount">
+                <div class="sign-box style-box3d" id="signVisual">
+                  <span class="sign-text" id="signPreviewText">KROMOS BISTROT</span>
+                  <span class="sign-subtext" id="signPreviewSub">ROMA · DAL 1960</span>
+                </div>
+              </div>
+
+              <div class="stage-footer-bar">
+                <span id="stageSpecSummary">Lettere Scatolate 3D · Luce Diretta · Bianco Caldo 3000K · Esterno IP65</span>
+                <span class="stage-scale" id="stageAreaLabel">1,56 m²</span>
+              </div>
+            </div>
+
+            <!-- Live Text & Color Controls -->
+            <div class="preview-inputs-row">
+              <div class="field-group">
+                <label for="signTextInput" data-i18n="lbl_sign_text">Testo / Nome Attività sull'Insegna</label>
+                <input type="text" id="signTextInput" value="KROMOS BISTROT" maxlength="28" placeholder="Es. FARMACIA CORSO" />
+              </div>
+              <div class="field-group">
+                <label for="signSubInput" data-i18n="lbl_sign_sub">Sottotitolo opzionale</label>
+                <input type="text" id="signSubInput" value="ROMA · DAL 1960" maxlength="32" placeholder="Es. DAL 1985" />
+              </div>
+              <div class="field-group">
+                <label data-i18n="lbl_font">Stile Carattere</label>
+                <div class="font-pills">
+                  <button class="mini-pill active" data-font="modern">Modern</button>
+                  <button class="mini-pill" data-font="luxury">Luxury</button>
+                  <button class="mini-pill" data-font="bold">Display</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="color-row">
+              <span class="color-label" data-i18n="lbl_led_color">Colore Luce LED / Neon:</span>
+              <div class="swatches" id="colorSwatches">
+                <button class="swatch active" data-color="#fff4d6" data-name="Bianco Caldo 3000K" style="--sw:#fff4d6" title="Bianco Caldo 3000K"></button>
+                <button class="swatch" data-color="#e8f4ff" data-name="Bianco Freddo 6000K" style="--sw:#e8f4ff" title="Bianco Freddo 6000K"></button>
+                <button class="swatch" data-color="#39ff14" data-name="Verde Neon Kromos" style="--sw:#39ff14" title="Verde Neon Kromos"></button>
+                <button class="swatch" data-color="#00f3ff" data-name="Ciano Elettrico" style="--sw:#00f3ff" title="Ciano Elettrico"></button>
+                <button class="swatch" data-color="#ff5a1f" data-name="Arancio / Ambra Neon" style="--sw:#ff5a1f" title="Arancio / Ambra Neon"></button>
+                <button class="swatch" data-color="#ff2e88" data-name="Magenta / Rosa Neon" style="--sw:#ff2e88" title="Magenta / Rosa Neon"></button>
+                <button class="swatch" data-color="#fbbf24" data-name="Oro Caldo" style="--sw:#fbbf24" title="Oro Caldo"></button>
+              </div>
+              <span class="selected-color-name" id="selectedColorName">Bianco Caldo 3000K</span>
+            </div>
+          </div>
+
+          <!-- STEP 1: SIGN TYPE -->
+          <div class="card step-card">
+            <div class="step-header">
+              <span class="step-num">01</span>
+              <div>
+                <h3 data-i18n="step1_title">Tipologia di Insegna</h3>
+                <p data-i18n="step1_sub">Linee produttive reali realizzate nel laboratorio artigianale di Roma</p>
+              </div>
+            </div>
+            <div class="type-grid" id="signTypeGrid">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <!-- STEP 2: DIMENSIONS, ILLUMINATION & MATERIALS -->
+          <div class="card step-card">
+            <div class="step-header">
+              <span class="step-num">02</span>
+              <div>
+                <h3 data-i18n="step2_title">Dimensioni, Illuminazione &amp; Materiali</h3>
+                <p data-i18n="step2_sub">Imposta ingombro indicativo in centimetri e finiture strutturali</p>
+              </div>
+            </div>
+
+            <div class="sliders-grid">
+              <div class="slider-box">
+                <div class="slider-label-row">
+                  <label for="widthRange" data-i18n="lbl_width">Larghezza (cm)</label>
+                  <div class="num-input-wrap">
+                    <input type="number" id="widthInput" min="60" max="800" step="10" value="260" />
+                    <span>cm</span>
+                  </div>
+                </div>
+                <input type="range" id="widthRange" min="60" max="800" step="10" value="260" />
+                <div class="range-ticks"><span>60 cm</span><span>400 cm</span><span>800 cm</span></div>
+              </div>
+
+              <div class="slider-box">
+                <div class="slider-label-row">
+                  <label for="heightRange" data-i18n="lbl_height">Altezza (cm)</label>
+                  <div class="num-input-wrap">
+                    <input type="number" id="heightInput" min="25" max="220" step="5" value="60" />
+                    <span>cm</span>
+                  </div>
+                </div>
+                <input type="range" id="heightRange" min="25" max="220" step="5" value="60" />
+                <div class="range-ticks"><span>25 cm</span><span>120 cm</span><span>220 cm</span></div>
+              </div>
+            </div>
+
+            <div class="options-row">
+              <div class="field-group">
+                <label for="illumSelect" data-i18n="lbl_illum">Tipo di Illuminazione</label>
+                <select id="illumSelect">
+                  <option value="direct">Luce Diretta Frontale (LED IP67)</option>
+                  <option value="halo">Luce Riflessa / Retroilluminata (Effetto Halo)</option>
+                  <option value="double">Luce Frontale + Retroilluminata (Doppia)</option>
+                  <option value="neon">Neon LED Flex / Vetro Soffiato Artigianale</option>
+                  <option value="none">Non Luminosa (Solo Rilievo / Struttura)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="materialSelect" data-i18n="lbl_material">Materiale Struttura</label>
+                <select id="materialSelect">
+                  <option value="aluminum">Alluminio Verniciato RAL (Standard Esterno)</option>
+                  <option value="plexiglass">Plexiglass Opale + Alluminio</option>
+                  <option value="inox">Acciaio Inox Spazzolato / Specchio (+18%)</option>
+                  <option value="brass">Ottone / Effetto Corten Premium (+26%)</option>
+                  <option value="dibond">Pannello Dibond Traforato</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="envSelect" data-i18n="lbl_env">Ambiente</label>
+                <select id="envSelect">
+                  <option value="outdoor">Esterno (Impermeabile IP65 + Trasformatori)</option>
+                  <option value="indoor">Interno Showroom / Ufficio (-10%)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: INSTALLATION & ROMA MUNICIPAL PERMITS -->
+          <div class="card step-card">
+            <div class="step-header">
+              <span class="step-num">03</span>
+              <div>
+                <h3 data-i18n="step3_title">Installazione &amp; Pratiche Comunali (Roma Capitale)</h3>
+                <p data-i18n="step3_sub">Eliminiamo ogni imprevisto tecnico prima ancora del sopralluogo</p>
+              </div>
+            </div>
+
+            <div class="options-row two-col">
+              <div class="field-group">
+                <label for="installSelect" data-i18n="lbl_install">Modalità di Posa / Altezza</label>
+                <select id="installSelect">
+                  <option value="ground">Installazione Piano Terra (&lt; 3m) — €280</option>
+                  <option value="mid">Media Altezza (3–5m con trabattello) — €460</option>
+                  <option value="crane">Alta Quota (&gt; 5m con piattaforma aerea) — €820</option>
+                  <option value="pickup">Solo Produzione (Ritiro in laboratorio / Spedizione) — €0</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="zoneInput" data-i18n="lbl_zone">Zona / Quartiere di Installazione</label>
+                <input type="text" id="zoneInput" value="Roma — EUR / Ostia" placeholder="Es. Roma Centro, Prati, Trastevere, Fiumicino..." />
+              </div>
+            </div>
+
+            <div class="toggles-grid">
+              <label class="toggle-card">
+                <input type="checkbox" id="chkPermit" checked />
+                <div class="toggle-body">
+                  <strong data-i18n="tog_permit">Pratica Comunale &amp; Autorizzazione</strong>
+                  <span data-i18n="tog_permit_desc">Gestione iter Roma Capitale, relazioni tecniche e fotoinserimento (+€380)</span>
+                </div>
+              </label>
+
+              <label class="toggle-card">
+                <input type="checkbox" id="chkZtl" />
+                <div class="toggle-body">
+                  <strong data-i18n="tog_ztl">Centro Storico / Vincolo Belle Arti (ZTL)</strong>
+                  <span data-i18n="tog_ztl_desc">Sovrintendenza &amp; permessi accesso ZTL (+€240)</span>
+                </div>
+              </label>
+
+              <label class="toggle-card">
+                <input type="checkbox" id="chkSurvey" checked />
+                <div class="toggle-body">
+                  <strong data-i18n="tog_survey">Sopralluogo Tecnico Gratuito</strong>
+                  <span data-i18n="tog_survey_desc">Rilievo misure esatte in sede a Roma &amp; provincia (Incluso €0)</span>
+                </div>
+              </label>
+
+              <label class="toggle-card">
+                <input type="checkbox" id="chkTwilight" />
+                <div class="toggle-body">
+                  <strong data-i18n="tog_twilight">Sensore Crepuscolare / Timer Smart</strong>
+                  <span data-i18n="tog_twilight_desc">Accensione automatica al tramonto per risparmio energetico (+€140)</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- STEP 4: ARTWORK & FACADE PHOTO UPLOAD (SOLVES ZERO UPLOAD ON /PREVENTIVO/) -->
+          <div class="card step-card">
+            <div class="step-header">
+              <span class="step-num">04</span>
+              <div>
+                <h3 data-i18n="step4_title">Carica Logo Vettoriale &amp; Foto Facciata</h3>
+                <p data-i18n="step4_sub">Risolve il limite del modulo testuale: il laboratorio riceve subito file grafici pronti per la produzione</p>
+              </div>
+              <button class="ghost-btn" id="btnLoadSampleFiles" type="button" data-i18n="btn_sample_files">⚡ Carica File Demo</button>
+            </div>
+
+            <div class="upload-grid">
+              <div class="dropzone" id="artworkDropzone">
+                <input type="file" id="artworkFileInput" accept=".pdf,.ai,.eps,.svg,.dxf,.png,.jpg,.jpeg" hidden />
+                <div class="drop-icon">📐</div>
+                <strong data-i18n="drop_art_title">Logo / File Grafico Vettoriale</strong>
+                <span data-i18n="drop_art_sub">Trascina qui o clicca · PDF, AI, EPS, SVG, DXF, PNG (max 50MB)</span>
+                <div class="file-status" id="artworkStatus"></div>
+              </div>
+
+              <div class="dropzone" id="facadeDropzone">
+                <input type="file" id="facadeFileInput" accept=".jpg,.jpeg,.png,.webp" hidden />
+                <div class="drop-icon">🏪</div>
+                <strong data-i18n="drop_fac_title">Foto Facciata / Punto Installazione</strong>
+                <span data-i18n="drop_fac_sub">Carica una foto da smartphone per fotoinserimento e sopralluogo rapido</span>
+                <div class="file-status" id="facadeStatus"></div>
+              </div>
+            </div>
+
+            <!-- Client Contact Details -->
+            <div class="client-details-box">
+              <h4 data-i18n="client_info_title">I tuoi dati per il Preventivo PDF &amp; Conferma</h4>
+              <div class="options-row">
+                <div class="field-group">
+                  <label for="clientName" data-i18n="lbl_cname">Nome e Cognome / Referente *</label>
+                  <input type="text" id="clientName" placeholder="Es. Marco Bellini" value="Marco Bellini" />
+                </div>
+                <div class="field-group">
+                  <label for="clientCompany" data-i18n="lbl_ccompany">Ragione Sociale / Attività *</label>
+                  <input type="text" id="clientCompany" placeholder="Es. Kromos Bistrot S.r.l." value="Bistrot Corso Roma S.r.l." />
+                </div>
+                <div class="field-group">
+                  <label for="clientPhone" data-i18n="lbl_cphone">Telefono / WhatsApp *</label>
+                  <input type="tel" id="clientPhone" placeholder="+39 333 000 0000" value="+39 338 412 9087" />
+                </div>
+                <div class="field-group">
+                  <label for="clientEmail" data-i18n="lbl_cemail">Email Aziendale</label>
+                  <input type="email" id="clientEmail" placeholder="marco@bistrotcorso.it" value="marco@bistrotcorso.it" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: STICKY LIVE QUOTATION SUMMARY -->
+        <aside class="right-column">
+          <div class="quote-sticky card">
+            <div class="quote-top">
+              <div>
+                <span class="quote-code" id="quoteCode">RIF. KN-2026-4812</span>
+                <h3 data-i18n="quote_title">Stima Preventivo Istantaneo</h3>
+              </div>
+              <span class="live-chip">EUR · IVA 22%</span>
+            </div>
+
+            <div class="quote-spec-pill" id="quoteSpecPill">
+              Lettere Scatolate 3D · 260×60 cm · Alluminio
+            </div>
+
+            <div class="quote-lines" id="quoteLines">
+              <!-- Populated live by app.js -->
+            </div>
+
+            <div class="quote-totals">
+              <div class="total-row">
+                <span data-i18n="lbl_subtotal">Imponibile Stimato</span>
+                <strong id="valSubtotal">€2.260</strong>
+              </div>
+              <div class="total-row muted">
+                <span>IVA (22%)</span>
+                <span id="valVat">€497</span>
+              </div>
+              <div class="total-row grand">
+                <span data-i18n="lbl_total">Totale Indicativo</span>
+                <strong id="valTotal">€2.757</strong>
+              </div>
+              <div class="leadtime-row">
+                <span>⏱ <span data-i18n="lbl_leadtime">Consegna stimata:</span></span>
+                <strong id="valLeadTime">10–14 giorni lavorativi</strong>
+              </div>
+            </div>
+
+            <div class="quote-cta-stack">
+              <button class="btn-primary" id="btnSendSalesDesk" type="button">
+                🚀 <span data-i18n="btn_submit_rfq">Invia Richiesta al Laboratorio</span>
+              </button>
+              <button class="btn-whatsapp" id="btnWhatsAppQuote" type="button">
+                💬 <span data-i18n="btn_wa_quote">Invia Specifiche su WhatsApp</span>
+              </button>
+              <button class="btn-secondary" id="btnPrintPdf" type="button">
+                📄 <span data-i18n="btn_pdf">Scarica / Stampa Preventivo PDF</span>
+              </button>
+            </div>
+
+            <div class="quote-disclaimer" data-i18n="quote_disclaimer">
+              Stima parametrica indicativa basata su dimensioni e finiture selezionate. Il prezzo definitivo viene confermato dopo verifica file vettoriale o sopralluogo tecnico gratuito.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: LABORATORIO SALES DESK (INTERNAL CRM) ==================== -->
+    <section id="view-salesdesk" class="view-section">
+      <div class="desk-header">
+        <div>
+          <div class="eyebrow">VISTA INTERNA TITOLARI · SAVERIO &amp; ENRICO TINTINAGO</div>
+          <h2 data-i18n="desk_title">Laboratorio Sales Desk — Gestione Preventivi &amp; Produzione</h2>
+          <p class="hero-desc" data-i18n="desk_desc">
+            Invece di rincorrere email disordinate su <code>kromosneon@gmail.com</code> e messaggi sparsi su WhatsApp, ogni richiesta dal configuratore arriva qui già completa di misure, allegati vettoriali, stima economica e stato pratica comunale.
+          </p>
+        </div>
+        <div class="desk-kpis">
+          <div class="kpi-card">
+            <span data-i18n="kpi_open">Richieste Attive</span>
+            <strong id="kpiOpenCount">4</strong>
+          </div>
+          <div class="kpi-card highlight">
+            <span data-i18n="kpi_pipeline">Valore Pipeline</span>
+            <strong id="kpiPipelineValue">€18.420</strong>
+          </div>
+          <div class="kpi-card">
+            <span data-i18n="kpi_ready">File Pronti Prepress</span>
+            <strong id="kpiPrepressCount">3 / 4</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="desk-filters">
+        <button class="filter-pill active" data-filter="all">Tutte</button>
+        <button class="filter-pill" data-filter="Nuova Richiesta">Nuove</button>
+        <button class="filter-pill" data-filter="Sopralluogo">Sopralluogo</button>
+        <button class="filter-pill" data-filter="Preventivo Inviato">Preventivo Inviato</button>
+        <button class="filter-pill" data-filter="In Produzione">In Produzione</button>
+      </div>
+
+      <div class="card table-card">
+        <div class="table-wrap">
+          <table class="desk-table">
+            <thead>
+              <tr>
+                <th>Codice</th>
+                <th>Cliente &amp; Contatto</th>
+                <th>Specifiche Insegna</th>
+                <th>Allegati Prepress</th>
+                <th>Pratica Roma</th>
+                <th>Stima (+IVA)</th>
+                <th>Stato Lavorazione</th>
+              </tr>
+            </thead>
+            <tbody id="salesDeskBody">
+              <!-- Rendered by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: N8N AI AUTOMATION PREVIEW (TIER 3 UPSELL) ==================== -->
+    <section id="view-automation" class="view-section">
+      <div class="desk-header">
+        <div>
+          <div class="eyebrow">AZLOOP TIER 3 · AUTONOMOUS N8N MULTI-AGENT WORKFLOW</div>
+          <h2 data-i18n="auto_title">Come Azloop Automatizza Gmail, WhatsApp &amp; Follow-Up Preventivi</h2>
+          <p class="hero-desc" data-i18n="auto_desc">
+            Oltre al configuratore web, colleghiamo un flusso n8n autonomo alla vostra casella email e a WhatsApp Business: l'AI estrae le misure mancanti, archivia i loghi su Google Drive e invia i solleciti automatici ai preventivi non ancora confermati.
+          </p>
+        </div>
+        <button class="btn-primary sim-btn" id="btnRunSimulation" type="button">
+          ▶ <span data-i18n="btn_run_sim">Simula Arrivo Richiesta Live</span>
+        </button>
+      </div>
+
+      <div class="n8n-flow-grid" id="n8nFlowGrid">
+        <div class="n8n-node" data-step="0">
+          <div class="node-badge">01 · TRIGGER</div>
+          <h4>Web / Gmail / WhatsApp</h4>
+          <p>Intercetta ogni nuovo preventivo da <code>kromosneon.it</code>, email o WhatsApp <code>+39 340 899 0752</code> in &lt;5 secondi.</p>
+          <div class="node-log" id="nodeLog0">In attesa di simulazione...</div>
+        </div>
+        <div class="n8n-arrow">→</div>
+        <div class="n8n-node" data-step="1">
+          <div class="node-badge">02 · AI PREPRESS AGENT</div>
+          <h4>Verifica Dati &amp; File</h4>
+          <p>Controlla dimensioni, zona Roma/ZTL e formato file (.AI/.PDF/.SVG). Se manca il logo, chiede subito al cliente su WhatsApp.</p>
+          <div class="node-log" id="nodeLog1">In attesa...</div>
+        </div>
+        <div class="n8n-arrow">→</div>
+        <div class="n8n-node" data-step="2">
+          <div class="node-badge">03 · DRIVE + CRM</div>
+          <h4>Cartella + Scheda Lavoro</h4>
+          <p>Crea cartella cliente su Google Drive, genera il Preventivo PDF numerato e aggiorna il Sales Desk (Airtable / Sheets).</p>
+          <div class="node-log" id="nodeLog2">In attesa...</div>
+        </div>
+        <div class="n8n-arrow">→</div>
+        <div class="n8n-node" data-step="3">
+          <div class="node-badge">04 · FOLLOW-UP</div>
+          <h4>Recupero Preventivi</h4>
+          <p>Invia automaticamente promemoria cordiali al Giorno 2 (WhatsApp) e Giorno 5 (Email) aumentando le chiusure del 20–30%.</p>
+          <div class="node-log" id="nodeLog3">In attesa...</div>
+        </div>
+      </div>
+
+      <div class="roi-banner card">
+        <div>
+          <h3>ROI Stimato per Kromos Neon S.r.l.</h3>
+          <p>Un solo impianto luminoso commerciale medio vale <strong>€2.500 – €8.000+</strong>. Riducendo del 70% il tempo di preventivazione manuale e recuperando anche solo <strong>1–2 clienti extra al mese</strong>, il sistema si ripaga in meno di 30 giorni.</p>
+        </div>
+        <div class="roi-metrics">
+          <div><strong>-70%</strong><span>Tempo speso su preventivi</span></div>
+          <div><strong>24/7</strong><span>Preventivi &amp; upload attivi</span></div>
+          <div><strong>&lt; 7 gg</strong><span>Messa online su kromosneon.it</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PRINTABLE OFFICIAL BRANDED PDF QUOTATION SHEET -->
+  <section class="print-sheet" id="printSheet" aria-hidden="true">
+    <div class="print-header">
+      <div>
+        <div class="print-brand" id="printBrandName">KROMOS NEON S.R.L.</div>
+        <div class="print-meta" id="printBrandMeta">
+          Produzione Insegne Luminose a Roma dal 1960<br />
+          Viale Charles Lenormant 212, 00119 Ostia Antica (Roma)<br />
+          P.IVA 04946691005 · Tel. +39 06 521 4300 · WhatsApp +39 340 899 0752
+        </div>
+      </div>
+      <div class="print-doc-info">
+        <h2>PREVENTIVO INDICATIVO</h2>
+        <p><strong id="printQuoteCode">RIF. KN-2026-4812</strong></p>
+        <p id="printQuoteDate">Data: 30/11/2026 · Validità: 30 giorni</p>
+      </div>
+    </div>
+
+    <div class="print-client-box">
+      <div>
+        <strong>Spett.le Cliente:</strong> <span id="printClientCompany">—</span><br />
+        <strong>Referente:</strong> <span id="printClientName">—</span>
+      </div>
+      <div>
+        <strong>Tel / WhatsApp:</strong> <span id="printClientPhone">—</span><br />
+        <strong>Email:</strong> <span id="printClientEmail">—</span><br />
+        <strong>Zona Installazione:</strong> <span id="printClientZone">—</span>
+      </div>
+    </div>
+
+    <div class="print-spec-summary">
+      <strong>Oggetto:</strong> <span id="printSpecTitle">—</span><br />
+      <strong>Testo Insegna:</strong> <span id="printSignText">—</span> · <strong>Allegati:</strong> <span id="printFilesSummary">—</span>
+    </div>
+
+    <table class="print-table">
+      <thead>
+        <tr>
+          <th>Descrizione Voce Tecnica</th>
+          <th style="text-align:right">Importo (EUR)</th>
+        </tr>
+      </thead>
+      <tbody id="printLinesBody"></tbody>
+      <tfoot>
+        <tr>
+          <td><strong>Totale Imponibile</strong></td>
+          <td style="text-align:right"><strong id="printSubtotal">€0</strong></td>
+        </tr>
+        <tr>
+          <td>IVA 22%</td>
+          <td style="text-align:right" id="printVat">€0</td>
+        </tr>
+        <tr class="print-grand-row">
+          <td><strong>TOTALE INDICATIVO IVA INCLUSA</strong></td>
+          <td style="text-align:right"><strong id="printTotal">€0</strong></td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="print-footer">
+      <p><strong>Note Tecniche:</strong> Stima parametrica generata tramite il Configuratore Interattivo Kromos Neon. Il preventivo definitivo è soggetto a verifica dei file grafici vettoriali e/o sopralluogo tecnico gratuito in sede.</p>
+      <p class="print-powered">Prototipo Preventivatore &amp; Automazione sviluppato da Azloop Studio (azloop.live)</p>
+    </div>
+  </section>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
