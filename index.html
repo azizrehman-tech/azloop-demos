@@ -19,6 +19,7 @@
     .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #39ff14; text-transform: uppercase; margin-bottom: 8px; }
     h1 { font-size: 28px; margin-bottom: 10px; }
     p { color: #9ca3af; font-size: 14.5px; margin-bottom: 24px; }
+    .cards { display: grid; gap: 14px; }
     .card {
       display: flex; justify-content: space-between; align-items: center; gap: 16px;
       background: #121216; border: 1px solid rgba(255,255,255,.12);
@@ -39,13 +40,23 @@
     <h1>Interactive Client Demos</h1>
     <p>Zero-login live prototypes engineered by Azloop Studio (<a href="https://azloop.live" style="color:#39ff14">azloop.live</a>).</p>
 
-    <a class="card" href="./01-Kromos-Neon-Rome/">
-      <div>
-        <strong>Kromos Neon S.r.l. — Roma dal 1960</strong>
-        <span>Interactive Illuminated Signage Configurator, Prepress Uploader, PDF Quote &amp; Sales Desk</span>
-      </div>
-      <div class="cta">Open Demo →</div>
-    </a>
+    <div class="cards">
+      <a class="card" href="./01-Kromos-Neon-Rome/">
+        <div>
+          <strong>Kromos Neon S.r.l. — Roma dal 1960</strong>
+          <span>Interactive Illuminated Signage Configurator, Prepress Uploader, PDF Quote &amp; Sales Desk</span>
+        </div>
+        <div class="cta">Open Demo →</div>
+      </a>
+
+      <a class="card" href="./02-Detailing-Center-Diaz-Portici/">
+        <div>
+          <strong>Detailing Center Diaz — Portici (Napoli)</strong>
+          <span>Editorial Dark-Atelier Site, #Labocosmetica Method, Bay-Time Estimator &amp; Mailto Intake</span>
+        </div>
+        <div class="cta">Open Demo →</div>
+      </a>
+    </div>
 
     <div class="footer">
       Built by <a href="https://azloop.live">Aziz ur Rehman · Azloop Studio</a>
